@@ -1,0 +1,24 @@
+# Три ВМ для кластера k3s: один control plane и два воркера
+NODES = {
+  "node-1" => { ip: "192.168.56.11", cpus: 2, memory: 3072 },  # control plane
+  "node-2" => { ip: "192.168.56.12", cpus: 2, memory: 3072 },  # worker
+  "node-3" => { ip: "192.168.56.13", cpus: 2, memory: 3072 },  # worker
+}
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-22.04"
+  config.vm.box_check_update = false
+
+  NODES.each do |name, opts|
+    config.vm.define name do |node|
+      node.vm.hostname = name
+      node.vm.network "private_network", ip: opts[:ip]
+
+      node.vm.provider "virtualbox" do |vb|
+        vb.name = name
+        vb.cpus = opts[:cpus]
+        vb.memory = opts[:memory]
+      end
+    end
+  end
+end
