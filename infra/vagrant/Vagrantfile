@@ -1,0 +1,26 @@
+NODES = {
+  "node-1" => { ip: "192.168.56.11", cpus: 2, memory: 3072 },  # control plane
+  "node-2" => { ip: "192.168.56.12", cpus: 2, memory: 3072 },  # worker
+  "node-3" => { ip: "192.168.56.13", cpus: 2, memory: 3072 },  # worker
+}
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "generic/ubuntu2204"
+  config.vm.box_check_update = false
+  config.vm.boot_timeout = 900
+
+  NODES.each do |name, opts|
+    config.vm.define name do |node|
+      node.vm.hostname = name
+      node.vm.network "private_network", ip: opts[:ip]
+
+      node.vm.provider "virtualbox" do |vb|
+        vb.name = name
+        vb.cpus = opts[:cpus]
+        vb.memory = opts[:memory]
+        vb.customize ["modifyvm", :id, "--paravirtprovider", "kvm"]
+        vb.customize ["modifyvm", :id, "--ioapic", "on"]
+      end
+    end
+  end
+end
