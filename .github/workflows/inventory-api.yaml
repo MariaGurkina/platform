@@ -63,6 +63,11 @@ jobs:
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
           build-args: APP_VERSION=${{ env.TAG }}
 
+      - name: Find setuptools in image
+        run: |
+          docker run --rm --entrypoint sh "$IMAGE:$TAG" -c \
+            "find / -xdev -iname 'setuptools*' 2>/dev/null; pip --version; python -c 'import setuptools' 2>&1 | head -1"
+
       - name: Scan image with Trivy
         run: |
           docker run --rm \
