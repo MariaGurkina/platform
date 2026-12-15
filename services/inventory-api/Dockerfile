@@ -11,8 +11,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip \
  && pip install --no-cache-dir -r requirements.txt \
  && pip uninstall -y setuptools \
- && find /usr/local/lib -maxdepth 3 \( -name 'setuptools*' -o -name 'pkg_resources' \) -exec rm -rf {} +
-
+ && find /usr/local -xdev \( -name 'setuptools*' -o -name 'pkg_resources' \) -exec rm -rf {} +
 COPY app ./app
 
 ARG APP_VERSION=dev
