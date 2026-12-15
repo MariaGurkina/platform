@@ -9,7 +9,8 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --uid 10001 appuser
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
+RUN pip install --no-cache-dir --upgrade pip \
+ && (pip uninstall -y setuptools || true) \
  && pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
