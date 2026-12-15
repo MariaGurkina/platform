@@ -3,3 +3,6 @@
 .terraform/
 *.env
 kubeconfig
+.venv/
+__pycache__/
+.pytest_cache/
