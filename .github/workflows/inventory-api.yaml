@@ -30,7 +30,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: services/inventory-api/requirements*.txt
 
@@ -59,6 +59,7 @@ jobs:
         with:
           context: services/inventory-api
           load: true
+          pull: true
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
           build-args: APP_VERSION=${{ env.TAG }}
 
