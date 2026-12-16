@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: inventory-api-alerts
+  namespace: default
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: inventory-api
+      rules:
+        - alert: InventoryApiNoReplicas
+          expr: kube_deployment_status_replicas_available{namespace="default", deployment="inventory-api"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "inventory-api не имеет доступных реплик"

@@ -36,7 +36,14 @@ spec:
             limits:
               memory: 256Mi
         alertmanager:
-          enabled: false
+          enabled: true 
+        alertmanagerSpec:
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+                memory: 128Mi
         kubeControllerManager:
           enabled: false
         kubeScheduler:
