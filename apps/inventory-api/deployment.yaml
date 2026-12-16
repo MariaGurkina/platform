@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: inventory-api
-          image: ghcr.io/mariagurkina/inventory-api:sha-0000000
+          image: ghcr.io/mariagurkina/inventory-api:sha-821ed24
           ports:
             - containerPort: 8000
           readinessProbe:
