@@ -14,7 +14,7 @@ spec:
       valuesObject:
         prometheus:
           prometheusSpec:
-            retention: 3d
+            retention: 2d
             resources:
               requests:
                 cpu: 100m
