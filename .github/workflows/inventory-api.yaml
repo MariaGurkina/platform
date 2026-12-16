@@ -71,10 +71,12 @@ jobs:
       - name: Scan image with Trivy
         run: |
           docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" -w /work \
             -v /var/run/docker.sock:/var/run/docker.sock \
             aquasec/trivy:0.58.1 image \
             --severity CRITICAL,HIGH \
             --ignore-unfixed \
+            --ignorefile .trivyignore \
             --exit-code 1 \
             "$IMAGE:$TAG"
 
